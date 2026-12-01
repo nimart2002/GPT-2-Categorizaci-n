@@ -73,7 +73,7 @@ class World:
         self._next_id += 1
         return obj
 
-    def sample_encounter(self, obj: Object, action=None):
+    def sample_encounter(self, obj: Object, action=None, rng=None):
         """Un encuentro con obj. Si no se da la acción, se sortea."""
         rng = self.rng if rng is None else rng
         cfg = self.cfg

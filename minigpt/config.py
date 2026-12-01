@@ -58,3 +58,17 @@ class GPTConfig:
     dropout: float = 0.0        # probabilidad de dropout (0 = desactivado)
     bias: bool = True           # sesgos en las capas lineales y LayerNorm
 
+@dataclass
+class TrainConfig:
+    """Cómo se entrena."""
+    steps: int = 3000
+    batch_size: int = 64
+    lr: float = 3e-3            # learning rate máximo
+    min_lr: float = 3e-4        # learning rate al final (decae en forma de coseno)
+    warmup_steps: int = 100     # pasos de calentamiento: el lr sube de 0 a lr
+    weight_decay: float = 0.01
+    grad_clip: float = 1.0      # norma máxima del gradiente
+    eval_every: int = 250       # cada cuántos pasos se evalúa
+    n_eval: int = 2000          # ejemplos en cada conjunto de evaluación
+    seed: int = 0
+    out_path: str = "checkpoints/fase1.pt"
