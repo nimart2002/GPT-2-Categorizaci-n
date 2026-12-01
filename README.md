@@ -4,8 +4,6 @@ Código del TFM *Generative Schemas in LLMs? A project on category induction, ep
 
 Un transformer de tipo GPT-2 (≈110.000 parámetros), entrenado **desde cero en CPU**, aprende un mundo sintético de categorías. Comparamos sus predicciones con las de un **observador bayesiano exacto** para saber qué partes de la estructura de las categorías ha aprendido realmente.
 
-> **Estado actual:** la fase 1 (adquisición del esquema) está implementada y evaluada. Las fases 2 (memoria episódica) y 3 (réplica y consolidación) están pendientes.
-
 ---
 
 ## Índice
@@ -365,7 +363,7 @@ Valores **no especificados** en el documento del TFM (marcados como `SUPUESTO` e
 1. **ε = 0,1** para los despistes de Y1 e Y2.
 2. **p_hide_feature = 0,3** para las máscaras de observación.
 
-Decisiones pendientes de discutir con el tutor:
+Decisiones pendientes de discutir:
 
 3. **Etiquetas en el entrenamiento.** Ahora `p_hide_category = 0`: el modelo nunca ve `CAT ?` al entrenar, así que evaluar sin etiqueta sería fuera de distribución.
 4. **Un solo mundo.** Conviene repetir con varias asignaciones de nombres (`world_seed`).
